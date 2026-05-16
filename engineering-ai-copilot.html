@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering AI Copilot</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --b50:#EBF4FD;--b100:#D6E8FA;--b200:#BBDEFB;
+  --b400:#64B5F6;--b600:#1976D2;--b700:#1565C0;--b900:#0D47A1;
+  --white:#fff;--bg:#F4F9FE;
+}
+body{font-family:'Cairo',Tahoma,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--b900);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+.topnav{height:52px;background:var(--white);border-bottom:1px solid var(--b100);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0;box-shadow:0 1px 4px rgba(25,118,210,.06);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:34px;height:34px;border-radius:10px;background:var(--b600);display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.logo-text{font-size:14px;font-weight:700;color:var(--b900);}
+.logo-badge{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--b50);color:var(--b600);border:1px solid var(--b200);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.status-pill{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--b700);padding:4px 10px;border-radius:20px;background:var(--b50);border:1px solid var(--b100);}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#4CAF50;flex-shrink:0;}
+.nbtn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:9px;border:1px solid var(--b200);background:var(--white);cursor:pointer;font-size:12px;color:var(--b700);font-family:inherit;transition:all .13s;}
+.nbtn:hover{background:var(--b50);}
+.nbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.user-av{width:30px;height:30px;border-radius:50%;background:var(--b600);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;}
+.layout{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:230px;background:var(--white);border-left:1px solid var(--b100);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;}
+.sb-search{padding:11px 10px;border-bottom:1px solid var(--b100);}
+.search-wrap{display:flex;align-items:center;gap:7px;background:var(--b50);border:1px solid var(--b100);border-radius:9px;padding:7px 10px;}
+.search-wrap svg{width:14px;height:14px;stroke:var(--b400);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.search-wrap input{border:none;background:transparent;font-size:12px;color:var(--b900);font-family:inherit;width:100%;outline:none;}
+.search-wrap input::placeholder{color:var(--b400);}
+.sec-label{font-size:10px;font-weight:600;color:var(--b400);letter-spacing:.6px;text-transform:uppercase;padding:10px 14px 4px;}
+.nav-list{padding:0 8px;}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--b700);transition:all .12s;margin-bottom:2px;border:none;background:transparent;width:100%;text-align:right;font-family:inherit;}
+.ni:hover{background:var(--b50);}
+.ni.active{background:var(--b600);color:#fff;}
+.ni.active svg{stroke:#fff;}
+.ni svg{width:17px;height:17px;stroke:var(--b600);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.divider{height:1px;background:var(--b100);margin:8px 12px;}
+.proj-hd{display:flex;align-items:center;justify-content:space-between;padding:4px 14px;}
+.proj-add{width:20px;height:20px;border-radius:6px;background:var(--b600);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.proj-add svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;}
+.proj-item{display:flex;align-items:center;gap:8px;padding:8px 14px;cursor:pointer;font-size:12px;color:var(--b700);border-radius:8px;margin:0 8px;transition:background .12s;}
+.proj-item:hover{background:var(--b50);}
+.pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.sb-footer{padding:11px;border-top:1px solid var(--b100);margin-top:auto;}
+.user-card{display:flex;align-items:center;gap:9px;padding:8px;border-radius:10px;cursor:pointer;transition:background .12s;}
+.user-card:hover{background:var(--b50);}
+.uc-av{width:32px;height:32px;border-radius:50%;background:var(--b600);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.uc-name{font-size:12px;color:var(--b900);font-weight:600;}
+.uc-role{font-size:10px;color:var(--b400);}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);}
+.chat-hdr{background:var(--white);border-bottom:1px solid var(--b100);padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ch-left{display:flex;align-items:center;gap:11px;}
+.ch-icon{width:36px;height:36px;border-radius:10px;background:var(--b50);border:1px solid var(--b200);display:flex;align-items:center;justify-content:center;}
+.ch-icon svg{width:18px;height:18px;stroke:var(--b600);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ch-title{font-size:14px;font-weight:700;color:var(--b900);}
+.ch-sub{font-size:11px;color:var(--b400);}
+.ch-right{display:flex;gap:7px;}
+.chat-area{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth;}
+.chat-area::-webkit-scrollbar{width:4px;}
+.chat-area::-webkit-scrollbar-thumb{background:var(--b200);border-radius:4px;}
+.welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 20px 20px;gap:10px;}
+.wlc-icon{width:58px;height:58px;border-radius:16px;background:var(--b600);display:flex;align-items:center;justify-content:center;margin-bottom:4px;}
+.wlc-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.welcome h2{font-size:18px;font-weight:700;color:var(--b900);}
+.welcome p{font-size:13px;color:var(--b400);max-width:320px;line-height:1.7;}
+.msg{display:flex;gap:10px;max-width:90%;animation:fadeUp .2s ease;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.av{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.av.ai{background:var(--b600);}
+.av.ai svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.av.usr{background:var(--b50);border:1px solid var(--b200);color:var(--b700);font-size:11px;font-weight:700;}
+.bubble{padding:11px 14px;font-size:13px;line-height:1.75;border-radius:14px;}
+.msg.ai .bubble{background:var(--white);border:1px solid var(--b100);color:var(--b900);border-radius:4px 14px 14px 14px;}
+.msg.user .bubble{background:var(--b600);color:#fff;border-radius:14px 4px 14px 14px;}
+.qbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.qb{font-size:12px;padding:5px 12px;border:1px solid var(--b200);border-radius:20px;background:var(--white);color:var(--b700);cursor:pointer;transition:all .12s;font-family:inherit;}
+.qb:hover{background:var(--b600);color:#fff;border-color:var(--b600);}
+.calc-card{margin-top:10px;border:1px solid var(--b100);border-radius:11px;overflow:hidden;font-size:12.5px;}
+.calc-head{padding:8px 13px;background:var(--b50);color:var(--b700);font-weight:700;font-size:12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--b100);}
+.calc-head svg{width:13px;height:13px;stroke:var(--b600);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.calc-row{display:flex;justify-content:space-between;padding:7px 13px;color:var(--b900);border-bottom:1px solid var(--b50);background:var(--white);}
+.calc-total{display:flex;justify-content:space-between;padding:8px 13px;background:var(--b50);font-weight:700;color:var(--b900);border-top:1px solid var(--b100);}
+.typing-dots{display:flex;align-items:center;gap:4px;padding:3px 0;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--b400);animation:bounce 1.1s infinite;}
+.dot:nth-child(2){animation-delay:.18s;}
+.dot:nth-child(3){animation-delay:.36s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.file-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:5px 10px;background:var(--b50);color:var(--b700);border:1px solid var(--b200);border-radius:8px;margin-top:6px;}
+.file-chip svg{width:13px;height:13px;stroke:var(--b600);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.input-area{padding:13px 16px;border-top:1px solid var(--b100);background:var(--white);display:flex;gap:8px;align-items:flex-end;}
+.input-box{flex:1;border:1px solid var(--b200);border-radius:12px;padding:10px 14px;font-size:13px;font-family:inherit;color:var(--b900);resize:none;height:42px;max-height:110px;background:var(--b50);transition:border .12s,background .12s;line-height:1.5;}
+.input-box::placeholder{color:var(--b400);}
+.input-box:focus{outline:none;border-color:var(--b600);background:var(--white);}
+.icon-btn{width:42px;height:42px;border-radius:11px;border:1px solid var(--b200);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;flex-shrink:0;}
+.icon-btn:hover{background:var(--b50);}
+.icon-btn svg{width:17px;height:17px;stroke:var(--b600);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.send-btn{width:42px;height:42px;border-radius:11px;background:var(--b600);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .12s;}
+.send-btn:hover{background:var(--b700);}
+.send-btn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#file-input{display:none;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v1a3 3 0 006 0V7m6 1a3 3 0 006 0V7M3 7l2-4h14l2 4"/><path d="M5 21V10.85M19 21V10.85"/></svg></div>
+    <span class="logo-text">Engineering AI Copilot</span>
+    <span class="logo-badge">v1.0</span>
+  </div>
+  <div class="nav-right">
+    <div class="status-pill"><div class="status-dot"></div>متصل — جاهز</div>
+    <button class="nbtn" onclick="newChat()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>محادثة جديدة</button>
+    <button class="nbtn" onclick="exportChat()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تصدير</button>
+    <div class="user-av">م.أ</div>
+  </div>
+</nav>
+<div class="layout">
+  <div class="sidebar">
+    <div class="sb-search">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="بحث...">
+      </div>
+    </div>
+    <div class="sec-label">الوحدات الهندسية</div>
+    <div class="nav-list">
+      <button class="ni active" onclick="setMod(this,'civil','مساعد مدني وإنشائي','خرسانة · أساسات · كميات · الكود المصري')">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v1a3 3 0 006 0V7m6 1a3 3 0 006 0V7M3 7l2-4h14l2 4"/><path d="M5 21V10.85M19 21V10.85"/></svg>مدني وإنشائي
+      </button>
+      <button class="ni" onclick="setMod(this,'electrical','مساعد كهرباء وميكانيكا','أحمال · كابلات · لوحات توزيع · HVAC')">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>كهرباء وميكانيكا
+      </button>
+      <button class="ni" onclick="setMod(this,'boq','مساعد BOQ والكميات','جداول كميات · تسعير · بنود أعمال')">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12h6M9 16h4"/></svg>BOQ وكميات
+      </button>
+      <button class="ni" onclick="setMod(this,'drawings','محلل المخططات الهندسية','OCR · أبعاد · كشف تعارضات')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>قراءة المخططات
+      </button>
+      <button class="ni" onclick="setMod(this,'site','مساعد الموقع الميداني','تنفيذ · سلامة · جودة · تقارير')">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>مساعد الموقع
+      </button>
+    </div>
+    <div class="divider"></div>
+    <div class="proj-hd">
+      <span class="sec-label" style="padding:0">المشاريع</span>
+      <button class="proj-add"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    </div>
+    <div class="nav-list">
+      <div class="proj-item"><div class="pdot" style="background:#4CAF50"></div>مشروع سكني — القاهرة</div>
+      <div class="proj-item"><div class="pdot" style="background:#1976D2"></div>مجمع تجاري — الجيزة</div>
+      <div class="proj-item"><div class="pdot" style="background:#90CAF9"></div>محطة كهرباء — الإسكندرية</div>
+    </div>
+    <div class="sb-footer">
+      <div class="user-card">
+        <div class="uc-av">م.أ</div>
+        <div><div class="uc-name">م. أحمد محمد</div><div class="uc-role">مهندس إنشائي · خبير</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="chat-hdr">
+      <div class="ch-left">
+        <div class="ch-icon" id="hdr-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v1a3 3 0 006 0V7m6 1a3 3 0 006 0V7M3 7l2-4h14l2 4"/><path d="M5 21V10.85M19 21V10.85"/></svg></div>
+        <div><div class="ch-title" id="hdr-title">مساعد مدني وإنشائي</div><div class="ch-sub" id="hdr-sub">خرسانة · أساسات · كميات · الكود المصري</div></div>
+      </div>
+      <div class="ch-right">
+        <button class="nbtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>الإعدادات</button>
+      </div>
+    </div>
+    <div class="chat-area" id="chat">
+      <div style="display:flex;justify-content:center;">
+        <div class="welcome">
+          <div class="wlc-icon"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>
+          <h2>مرحباً في Engineering AI</h2>
+          <p>مساعدك الهندسي الذكي للحسابات الإنشائية وقراءة المخططات وإعداد جداول BOQ</p>
+        </div>
+      </div>
+      <div class="msg ai" id="first-msg">
+        <div class="av ai"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>
+        <div>
+          <div class="bubble">أهلاً! أنا مساعدك الهندسي الذكي. يمكنني مساعدتك في الحسابات الإنشائية، تحليل المخططات، استخراج الكميات، وتطبيق الكود المصري. ما الذي تريد البدء به؟</div>
+          <div class="qbtns">
+            <button class="qb" onclick="q('احسب كمية الخرسانة لبلاطة 10x12م سماكة 20سم')">حساب خرسانة</button>
+            <button class="qb" onclick="q('ما هو القطاع المناسب لعمود يحمل 80 طن؟')">تصميم عمود</button>
+            <button class="qb" onclick="q('احسب حديد التسليح لبلاطة 10x12م')">حديد تسليح</button>
+            <button class="qb" onclick="q('ما أهم متطلبات الكود المصري للخرسانة؟')">الكود المصري</button>
+            <button class="qb" onclick="q('كيف أحسب تحميلات البلاطة؟')">تحليل أحمال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="input-area">
+      <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.txt" onchange="handleFile(this)">
+      <button class="icon-btn" onclick="document.getElementById('file-input').click()" title="رفع ملف PDF أو مخطط">
+        <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <textarea class="input-box" id="inp" placeholder="اكتب سؤالك الهندسي هنا..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="icon-btn" title="ميكروفون">
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+      </button>
+      <button class="send-btn" onclick="sendMsg()">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+const BOT_AV='<div class="av ai"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>';
+const ICONS={
+  civil:'<svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v1a3 3 0 006 0V7m6 1a3 3 0 006 0V7M3 7l2-4h14l2 4"/><path d="M5 21V10.85M19 21V10.85"/></svg>',
+  electrical:'<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  boq:'<svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12h6M9 16h4"/></svg>',
+  drawings:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  site:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>'
+};
+const REPLIES={
+  'احسب كمية الخرسانة لبلاطة 10x12م سماكة 20سم':{text:'إليك الحساب التفصيلي:',card:{head:'حساب الخرسانة — بلاطة 10x12م',rows:[['الطول','10.00 م'],['العرض','12.00 م'],['السماكة','0.20 م'],['الحجم الصافي','24.00 م³'],['هدر 5%','1.20 م³']],total:['إجمالي الخرسانة','25.20 م³']}},
+  'ما هو القطاع المناسب لعمود يحمل 80 طن؟':{text:'وفق الكود المصري ECP 203 — خرسانة B300:\n\n• القطاع الموصى به: 40×40 سم\n• تسليح طولي: 8Ø16\n• كانات: Ø8 كل 20 سم\n• نسبة التسليح: 1.6% ✓\n• حمل مقاومة محسوب: 82.4 طن ✓'},
+  'احسب حديد التسليح لبلاطة 10x12م':{text:'تقدير حديد التسليح (اتجاهين):',card:{head:'جدول حديد التسليح — بلاطة 10x12م',rows:[['اتجاه X — Ø12 كل 15سم','~480 كجم'],['اتجاه Y — Ø12 كل 20سم','~360 كجم'],['تسليح إضافي الحواف','~85 كجم'],['وصلات ومفاصل','~44 كجم']],total:['الإجمالي + هدر 5%','~1,019 كجم']}},
+  'ما أهم متطلبات الكود المصري للخرسانة؟':{text:'أبرز متطلبات ECP 203 تحديث 2020:\n\n• الحد الأدنى لمقاومة الخرسانة: B250 للأعمدة — B200 للبلاطات\n• الغطاء الخرساني: 25مم داخلي — 40مم خارجي — 50مم ملامس للتربة\n• نسبة التسليح: 0.25% حد أدنى — 4% حد أقصى\n• طول الوصلة: لا يقل عن 60Ø\n• اختبارات المكعبات: عينة كل 50م³'},
+  'كيف أحسب تحميلات البلاطة؟':{text:'حساب تحميلات البلاطة وفق الكود المصري:\n\nأحمال ميتة (DL):\n• وزن الخرسانة: 25 كن/م³ × السماكة\n• ميول وإكساء: 1.5 — 2.0 كن/م²\n\nأحمال حية (LL):\n• سكني: 2.0 — 3.0 كن/م²\n• تجاري: 3.5 — 5.0 كن/م²\n• سطح غير ممشى: 1.0 كن/م²\n\nالحمل التصميمي: Wu = 1.4 DL + 1.6 LL'},
+};
+function setMod(btn,key,title,sub){document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('hdr-title').textContent=title;document.getElementById('hdr-sub').textContent=sub;document.getElementById('hdr-icon').innerHTML=ICONS[key]||ICONS.civil;}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function autoResize(el){el.style.height='42px';el.style.height=Math.min(el.scrollHeight,110)+'px';}
+function sendMsg(){const inp=document.getElementById('inp');const txt=inp.value.trim();if(!txt)return;addMsg(txt,'user');inp.value='';inp.style.height='42px';showTyping();setTimeout(()=>respond(txt),700+Math.random()*500);}
+function q(txt){addMsg(txt,'user');showTyping();setTimeout(()=>respond(txt),700+Math.random()*500);}
+function addMsg(text,who){const chat=document.getElementById('chat');const d=document.createElement('div');d.className='msg '+who;const av=who==='ai'?BOT_AV:'<div class="av usr">أنت</div>';d.innerHTML=av+'<div><div class="bubble">'+text.replace(/\n/g,'<br>')+'</div></div>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function showTyping(){const chat=document.getElementById('chat');const d=document.createElement('div');d.className='msg ai';d.id='typing-ind';d.innerHTML=BOT_AV+'<div><div class="bubble"><div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div></div>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function respond(text){
+  const t=document.getElementById('typing-ind');if(t)t.remove();
+  const chat=document.getElementById('chat');
+  const rep=REPLIES[text];
+  const d=document.createElement('div');d.className='msg ai';
+  let inner='<div class="bubble">';
+  if(rep){
+    inner+=rep.text.replace(/\n/g,'<br>')+'</div>';
+    if(rep.card){
+      inner+='<div class="calc-card"><div class="calc-head"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/></svg>'+rep.card.head+'</div>';
+      rep.card.rows.forEach(r=>{inner+='<div class="calc-row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>';});
+      inner+='<div class="calc-total"><span>'+rep.card.total[0]+'</span><span>'+rep.card.total[1]+'</span></div></div>';
+    }
+  }else{inner+='يمكنني مساعدتك. هل يمكنك إضافة تفاصيل مثل الأبعاد أو نوع المواد؟</div>';}
+  d.innerHTML=BOT_AV+'<div>'+inner+'</div>';
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function handleFile(input){
+  const file=input.files[0];if(!file)return;
+  const chat=document.getElementById('chat');
+  const d=document.createElement('div');d.className='msg user';
+  const sizeMB=(file.size/1024/1024).toFixed(1);
+  d.innerHTML='<div class="av usr">أنت</div><div><div class="bubble">رفع ملف</div><div class="file-chip"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'+file.name+' — '+sizeMB+' MB</div></div>';
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  showTyping();
+  setTimeout(()=>{
+    const t=document.getElementById('typing-ind');if(t)t.remove();
+    const r=document.createElement('div');r.className='msg ai';
+    r.innerHTML=BOT_AV+'<div><div class="bubble">تم استلام الملف! جاري التحليل...<br><br><strong>تم التعرف على:</strong> مخطط إنشائي — دور أرضي<br>• 6 أعمدة — قطاعات 40×40 و 50×50 سم<br>• 3 جسور رئيسية<br>• مساحة البلاطة: ~140 م²<br><br>هل تريد استخراج الكميات أم تحليل القطاعات؟</div></div>';
+    chat.appendChild(r);chat.scrollTop=chat.scrollHeight;
+  },1600);
+  input.value='';
+}
+function newChat(){
+  document.getElementById('chat').innerHTML='<div style="display:flex;justify-content:center;"><div class="welcome"><div class="wlc-icon"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div><h2>محادثة جديدة</h2><p>كيف يمكنني مساعدتك اليوم؟</p></div></div><div class="msg ai">'+BOT_AV+'<div><div class="bubble">مرحباً! أنا جاهز. ما الذي تريد العمل عليه؟</div><div class="qbtns"><button class="qb" onclick="q(\'احسب كمية الخرسانة لبلاطة 10x12م سماكة 20سم\')">حساب خرسانة</button><button class="qb" onclick="q(\'ما هو القطاع المناسب لعمود يحمل 80 طن؟\')">تصميم عمود</button><button class="qb" onclick="q(\'احسب حديد التسليح لبلاطة 10x12م\')">حديد تسليح</button></div></div></div>';
+}
+function exportChat(){
+  const chat=document.getElementById('chat');
+  const msgs=[...chat.querySelectorAll('.bubble')].map(b=>b.innerText).join('\n---\n');
+  const blob=new Blob([msgs],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='engineering-chat.txt';a.click();
+}
+</script>
+</body>
+</html>
